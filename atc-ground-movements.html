@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATC Ground Movements</title><style>
 :root{color-scheme:dark;--bg:#101b25;--panel:#182835;--line:#304553;--muted:#9cb1bd;--accent:#67d8cf;--white:#edf5f6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}main{max-width:1400px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}h1{font-size:clamp(23px,3vw,34px);margin:4px 0;font-weight:750;letter-spacing:-.7px}h2{font-size:17px;margin:0 0 12px}.eyebrow{color:var(--accent);letter-spacing:2px;font-size:11px;font-weight:700}.muted{color:var(--muted)}.tag{border:1px solid var(--line);padding:7px 12px;border-radius:30px;white-space:nowrap;color:var(--muted);font-size:12px}.toolbar,.panel,.mapcard{background:var(--panel);border:1px solid var(--line);border-radius:13px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}select,button{font:inherit;border:1px solid #45606f;border-radius:8px;background:#243946;color:var(--white);padding:10px 14px}select{max-width:100%;min-width:260px}button{cursor:pointer;font-weight:650}button.primary{background:var(--accent);border-color:var(--accent);color:#112c2c}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #ffda8a;outline-offset:2px}.timer{margin-left:auto;font-variant-numeric:tabular-nums;text-align:right}.timer strong{font-size:30px;line-height:1;display:block;color:var(--accent)}.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}.mapcard{overflow:hidden}.maphead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 15px;border-bottom:1px solid var(--line)}.maphead strong{font-size:14px}.status{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);text-align:right}.mapwrap{background:#213b36}svg{display:block;width:100%;height:auto}.progress{height:5px;background:#334957}.progress>div{height:100%;width:0%;background:var(--accent);transition:width .15s linear}.legend{padding:10px 14px;display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.sw{display:inline-block;width:13px;height:8px;border-radius:2px}.panel{padding:17px;margin-bottom:14px}.steps{list-style:none;padding:0;margin:0}.steps li{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:7px;color:var(--muted)}.steps li.active{color:var(--accent);font-weight:700}.steps li:last-child{border:0}.controls{display:grid;gap:8px;margin-top:13px}.question{font-size:14px;line-height:1.55;margin:0 0 12px}.review{margin-top:14px;line-height:1.6}.review p{margin:8px 0}.review[hidden]{display:none}.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:13px;color:var(--muted)}.foot{font-size:11px;color:var(--muted);margin-top:12px}.maptext{font-family:Arial,sans-serif;paint-order:stroke;stroke:#213b36;stroke-width:3px;stroke-linejoin:round;fill:#e5efec;font-weight:bold}.taxitext{font-family:Arial,sans-serif;font-weight:bold;font-size:12px;fill:#ffe99b;paint-order:stroke;stroke:#283330;stroke-width:3px}.runwaytext{font-family:Arial,sans-serif;font-weight:700;fill:#fff;font-size:19px}.standtext{font:10px Arial,sans-serif;fill:#c6d3d7}.airnum{font:bold 13px Arial,sans-serif;fill:#11242d;stroke:none;dominant-baseline:central;text-anchor:middle}.frozen{color:#ffe08e!important}@media(max-width:850px){main{padding:12px}.grid{grid-template-columns:1fr}.timer{margin-left:0}.toolbar{align-items:flex-end}.tag{display:none}.vocab{grid-template-columns:1fr 1fr}}
-</style></head><body><main><header><div><div class="eyebrow">ICAO ENGLISH • VISUAL SPEAKING PRACTICE</div><h1>ATC Ground Movements <span style="font-size:12px;color:var(--accent)">V3</span></h1><div class="muted">Observe. Describe. Explain your decision.</div></div><span class="tag">11 scenarios · 5 aircraft each</span></header>
+#runwayKeys{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#203540}#runwayKeys span{font-weight:750;font-size:14px;color:#fff;background:#101b25;border:1px solid #8195a0;padding:3px 8px;border-radius:5px;white-space:nowrap}.mapwrap{overflow-x:auto}#mapZoom{display:none}.map-hint{display:none!important}@media(max-width:600px){.mapwrap.zoom #map{min-width:720px}.maphead{flex-wrap:wrap}#runwayKeys span{font-size:13px}#mapZoom{display:inline-block;font-size:12px;padding:6px 8px}.map-hint{display:inline!important}}
+</style></head><body><main><header><div><div class="eyebrow">ICAO ENGLISH • VISUAL SPEAKING PRACTICE</div><h1>ATC Ground Movements <span style="font-size:12px;color:var(--accent)">V4</span></h1><div class="muted">Observe. Describe. Explain your decision.</div></div><span class="tag">11 scenarios · 5 aircraft each</span></header>
 <div class="toolbar"><div><label for="scenario">Select an airport / exercise</label><select id="scenario"></select></div><button class="primary" id="watch">▶ Start animation</button><button id="reset">Reset exercise</button><div class="timer"><label id="clocklabel">Animation</label><strong id="clock">00:45</strong></div></div>
-<div class="grid"><section><div class="mapcard"><div class="maphead"><strong id="airport"></strong><span class="status" id="mapstatus">Ready to watch</span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1100 650" role="img" aria-label="Airport diagram with five moving numbered aircraft"><defs><pattern id="grass" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#28453e"/><path d="M0 42L42 0" stroke="#305048" stroke-width="1" opacity=".5"/></pattern><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".8"/></filter></defs><g id="layout"></g><g id="planes"></g></svg></div><div class="progress"><div id="progress"></div></div><div class="legend"><span><i class="sw" style="background:#303941;border:1px solid #d6dce1"></i>Runway</span><span><i class="sw" style="background:#69736f;border-bottom:2px solid #f6cf62"></i>Taxiway</span><span><i class="sw" style="background:#879398"></i>Apron</span><span><i class="sw" style="background:#f9dc79"></i>Holding point</span><span>✈ Numbered aircraft 1–5</span></div></div>
+<div class="grid"><section><div class="mapcard"><div class="maphead"><strong id="airport"></strong><span class="status" id="mapstatus">Ready to watch</span><button type="button" id="mapZoom" aria-pressed="false">Enlarge map</button></div><div id="runwayKeys" aria-label="Runway designators"></div><div class="mapwrap"><svg id="map" viewBox="0 0 1100 650" role="img" aria-label="Airport diagram with five moving numbered aircraft"><defs><pattern id="grass" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#28453e"/><path d="M0 42L42 0" stroke="#305048" stroke-width="1" opacity=".5"/></pattern><filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".8"/></filter></defs><g id="layout"></g><g id="planes"></g><g id="runwayLabels" pointer-events="none"></g></svg></div><div class="progress"><div id="progress"></div></div><div class="legend"><span class="muted map-hint">Enlarge the map, then swipe to explore.</span><span><i class="sw" style="background:#303941;border:1px solid #d6dce1"></i>Runway</span><span><i class="sw" style="background:#69736f;border-bottom:2px solid #f6cf62"></i>Taxiway</span><span><i class="sw" style="background:#879398"></i>Apron</span><span><i class="sw" style="background:#f9dc79"></i>Holding point</span><span>✈ Numbered aircraft 1–5</span></div></div>
 <div id="review" class="panel review" hidden><h2>Model answer &amp; ATC decision</h2><div id="answer"></div><div class="controls"><button id="next">Next scenario →</button></div></div>
-<div class="panel review"><h2>Useful vocabulary</h2><div class="vocab"><span>• taxi along / taxi towards</span><span>• turn left / right onto</span><span>• hold short of the runway</span><span>• vacate via a rapid-exit taxiway</span><span>• be on the landing roll</span><span>• be on the take-off roll</span><span>• cross an active runway</span><span>• converge at an intersection</span><span>• come to a complete stop</span><span>• give way to another aircraft</span></div><p class="muted">Speaking pattern: “This animation shows the layout of an airport… At first, aircraft number… Then… At the end… In my opinion, ATC should have…”</p></div></section>
+<div class="panel review"><h2>Useful vocabulary</h2><div class="vocab"><span>• taxi along / taxi towards</span><span>• turn left / right onto</span><span>• hold short of the runway</span><span>• vacate the runway via a taxiway</span><span>• be on the landing roll</span><span>• be on the take-off roll</span><span>• cross an active runway</span><span>• converge at an intersection</span><span>• come to a complete stop</span><span>• give way to another aircraft</span></div><p class="muted">Speaking pattern: “This animation shows the layout of an airport… At first, aircraft number… Then… At the end… In my opinion, ATC should have…”</p></div></section>
 <aside><div class="panel"><h2>Exercise sequence</h2><ol class="steps"><li id="step-watch"><span>1 · Watch</span><strong id="views">0 / 2</strong></li><li id="step-prep"><span>2 · Preparation</span><strong>30 s</strong></li><li id="step-speak"><span>3 · Speak &amp; give opinion</span><strong>75 s</strong></li><li id="step-done"><span>4 · Model answer</span><strong>Review</strong></li></ol><div class="controls"><button id="prepare" disabled>Start preparation (30 s)</button><button id="speak" disabled>Start speaking now</button><button id="finish" disabled>Finish / show correction</button></div></div><div class="panel"><h2>Your task</h2><p class="question">Describe the airport layout and the movements of all five aircraft. Mention their initial and final positions, runway and taxiway designators, and any potential conflict.</p><p class="question"><strong>In your opinion, which aircraft should ATC have stopped, and why?</strong></p><p class="muted" style="font-size:12px">The final positions remain visible throughout preparation, speaking and review. A replay is optional.</p></div><div class="foot">Fictional airports · schematic diagrams · not for operational navigation.</div></aside></div></main>
 <script>
 'use strict';
@@ -34,7 +35,7 @@ S('Twin Apron International','parallel',['15R','33L'],['15L','33R'],['W','E','N'
 A(p([120,110,0],[730,110,.55],[780,180,.8],[780,180,1]),'Aircraft 1 landed on 15R and used the rapid exit W13.'),A(p([930,180,0],[780,180,.8],[780,180,1]),'Aircraft 2 approached W13 along Outer W.'),A(p([170,250,0],[170,145,.7],[170,145,1]),'Aircraft 3 held short at W1.'),A(p([730,400,0],[730,470,.4],[930,470,1]),'Aircraft 4 taxied east on Outer E.'),A(p([930,540,0],[370,540,.65],[370,470,1]),'Aircraft 5 landed on 33R and vacated towards Outer E.')],'ATC should have held aircraft 2 before the rapid-exit junction, leaving the exit available for aircraft 1.'),
 S('Bayfield International','single',['11','29'],null,['B','C','N','P'],[
 A(p([980,110,0],[730,110,.35],[680,180,.6],[680,180,1]),'Aircraft 1 landed on 29 and took the rapid-exit taxiway.'),A(p([930,180,0],[680,180,.75],[680,180,1]),'Aircraft 2 taxied west towards the same exit.'),A(p([170,250,0],[170,145,.6],[170,145,1]),'Aircraft 3 held short of runway 11.'),A(p([430,275,0],[430,250,.3],[550,250,1]),'Aircraft 4 pushed back and taxied east along Inner B.'),A(p([930,250,0],[730,250,1]),'Aircraft 5 taxied west along Inner B.')],'ATC should have stopped aircraft 2 before the rapid exit, allowing aircraft 1 to clear the runway.'),
-S('Crossfield International','cross',['11','29'],['03','21'],['A','B','N','P'],[
+S('Crossfield International','cross',['11','29'],['34','16'],['A','B','N','P'],[
 A(p([120,110,0],[778,110,.9],[850,110,1]),'Aircraft 1 rolled east on runway 11.'),A(p([270,565,0],[560,305,.52],[778,110,.9],[810,81,1]),'Aircraft 2 moved northeast on runway 03 and approached the runway intersection.'),A(p([930,250,0],[930,180,.4],[730,180,1]),'Aircraft 3 taxied via A5 and Outer A.'),A(p([170,250,0],[370,250,.55],[370,145,1]),'Aircraft 4 taxied east then held short of runway 11.'),A(p([930,400,0],[930,470,.4],[730,470,1]),'Aircraft 5 moved along Outer B towards B3.')],'ATC should have stopped aircraft 2 before the runway intersection because aircraft 1 was already on runway 11.')
 ];
 // Keep final aircraft silhouettes distinguishable at conflict junctions.
@@ -43,21 +44,33 @@ for(const [i,[j,x,y]] of Object.entries(separationFix)){const pts=scenarios[i].a
 // Layout and trajectory geometry share the same coordinate system.
 const isSpecial=s=>s.type==='cross'||s.type==='converging';
 const specialX=x=>470+(x-125)*.61;
-function diag(s){return s.type==='cross'?[90,565,410,45]:[90,565,345,185];}
+function diag(s){return s.name.startsWith('Crossfield')?[365,565,150,45]:s.type==='cross'?[90,565,410,39]:[90,565,345,185];}
+function valleyEntry(s){const y=204, x=diagonalX(s,y);return {x,y,bx:x+62,by:y+42,holdX:x+38,holdY:y+26};}
+const secondaryY={Coastal:540,Metro:566,Port:542,Granite:585,Twin:555};
+const layoutKinds={Coastal:'bar',Horizon:'piers',Atlantic:'satellites',Valley:'angled',Metro:'u',Meridian:'bar',Port:'t',Granite:'cargo',Twin:'satellites',Bayfield:'compact',Crossfield:'t'};
 function diagonalX(s,y){const [x1,y1,x2,y2]=diag(s);return x1+(x2-x1)*(y-y1)/(y2-y1);}
 for(const s of scenarios){
  if(isSpecial(s)){
   const d=diag(s); const k=s.type==='cross'?(s.name.startsWith('Crossfield')?1:2):2;
   s.air.forEach((a,i)=>{
-   if(i===k){a.points=s.type==='cross'?[[d[0]+15,565-15*520/320,0],[diagonalX(s,305),305,.52],[diagonalX(s,110),110,.88],[diagonalX(s,76),76,1]]:[[diagonalX(s,540),540,0],[diagonalX(s,373),373,.5],[diagonalX(s,210),210,1]];}
+   if(i===k){const e=s.type==='converging'?valleyEntry(s):null;a.points=e?[[specialX(550),250,0],[e.bx+11,250,.55],[e.bx,e.by,.66],[e.holdX,e.holdY,.87],[e.holdX,e.holdY,1]]:[[diagonalX(s,540),540,0],[diagonalX(s,305),305,.52],[diagonalX(s,110),110,.88],[diagonalX(s,76),76,1]];}
    else if(i===0&&s.type==='cross'){a.points=[[120,110,0],[diagonalX(s,110)-38,110,.82],[diagonalX(s,110)+48,110,1]];}
    else if(i!==0){a.points=a.points.map(([x,y,t])=>[specialX(x),y,t]);}
   });
  }
- for(const a of s.air){a.points=a.points.map(([x,y,t])=>[x,y===145?153:y===505?497:y,t]);}
- if(s.name.startsWith('Valley'))s.air[2].desc='Aircraft 3 rolled northeast along runway 04 towards runway 08, remaining on runway 04.';
- if(s.name.startsWith('Crossfield'))s.air[4].desc='Aircraft 5 moved west on Outer B towards the B4 junction.';
+ const first=s.name.split(' ')[0], low=secondaryY[first]||540;
+ for(const a of s.air)a.points=a.points.map(([x,y,t])=>[x,y===145?153:y===505?low-43:y===540&&s.type==='parallel'?low:y,t]);
+ if(first==='Valley')s.air[2].desc='Aircraft 3 taxied west on Inner M, turned onto N2 and held short near the beginning of runway 22.';
+ if(first==='Crossfield'){s.air[1].desc='Aircraft 2 moved northwest on runway 34 and approached runway 11.';s.air[4].desc='Aircraft 5 moved west on Outer B towards the B4 junction.';}
+ const exit={Atlantic:['K4',980],Port:['R4',980],Granite:['M4',120],Twin:['W9',120],Bayfield:['B4',980]}[first];
+ if(exit){const [name,start]=exit,x=730,port=first==='Port';
+  s.air[0].points=port?[[start,110,0],[x,110,.45],[x,180,.69],[x,250,1]]:[[start,110,0],[x,110,.5],[x,180,.75],[x,180,1]];
+  s.air[0].desc='Aircraft 1 landed and vacated the runway via taxiway '+name+(port?' towards Inner 7.':'.');
+  if(first!=='Atlantic'&&!port){s.air[1].points=[[930,180,0],[x+42,180,.8],[x+42,180,1]];s.air[1].desc='Aircraft 2 approached the '+name+' junction from the east on the outer taxiway.';s.decision='ATC should have held aircraft 2 clear of '+name+' so aircraft 1 could vacate the runway.';}
+  if(port)s.decision='ATC should have held aircraft 2 clear of R4 so aircraft 1 could vacate the runway and enter Inner 7.';
+ }
 }
+
 function el(tag,attrs={},parent=$('layout')){let n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.appendChild(n);return n;}
 function text(x,y,t,cls='maptext',attrs={}){let n=el('text',{x,y,class:cls,...attrs});n.textContent=t;return n;}
 function path(d,attrs={}){return el('path',{d,fill:'none',...attrs});}
@@ -70,43 +83,88 @@ function taxiNetwork(routes){
 }
 function hold(x,y,angle=0){const g=el('g',{transform:`translate(${x} ${y}) rotate(${angle})`});for(const dy of [-4,-1,2,5])el('path',{d:`M-12 ${dy}h24`,fill:'none',stroke:'#ffe07a','stroke-width':1.6,...(dy>0?{'stroke-dasharray':'4 3'}:{})},g);}
 function taxiLabel(x,y,t){const w=Math.max(29,t.length*7.7+10);rect(x-w/2,y-14,w,19,'#182f2d',{rx:3,stroke:'#b89b51','stroke-width':.6});text(x,y,t,'taxitext',{'text-anchor':'middle','stroke-width':0});}
-function runway(x,y,x2,y2,names){let len=Math.hypot(x2-x,y2-y),ang=Math.atan2(y2-y,x2-x)*180/Math.PI;let g=el('g',{transform:`translate(${x} ${y}) rotate(${ang})`});el('rect',{x:0,y:-25,width:len,height:50,rx:1,fill:'#78827e'},g);el('rect',{x:0,y:-21,width:len,height:42,fill:'#303a42',stroke:'#d9e3e3','stroke-width':1.2},g);el('path',{d:`M72 0H${len-72}`,stroke:'#f0f4f3','stroke-width':1.6,'stroke-dasharray':'15 12'},g);for(let side of [0,1]){let h=el('g',{transform:side?`translate(${len} 0) rotate(180)`:'translate(0 0)'},g);for(let k=0;k<8;k++)el('rect',{x:9,y:-17+k*4.6,width:16,height:2.7,fill:'#f1f4f2'},h);let tg=el('g',side?{transform:'translate(48 5) rotate(180)'}:{transform:'translate(48 5)'},h);let t=el('text',{x:0,y:0,'text-anchor':'middle',class:'runwaytext','font-size':15,'dominant-baseline':'central'},tg);t.textContent=names[side];for(let k=0;k<2;k++)el('rect',{x:92,y:k?9:-14,width:24,height:5,fill:'#e9efed'},h);}}
+function runway(x,y,x2,y2,names){let len=Math.hypot(x2-x,y2-y),ang=Math.atan2(y2-y,x2-x)*180/Math.PI;let g=el('g',{transform:`translate(${x} ${y}) rotate(${ang})`});el('rect',{x:0,y:-25,width:len,height:50,rx:1,fill:'#78827e'},g);el('rect',{x:0,y:-21,width:len,height:42,fill:'#303a42',stroke:'#d9e3e3','stroke-width':1.2},g);el('path',{d:`M72 0H${len-72}`,stroke:'#f0f4f3','stroke-width':1.6,'stroke-dasharray':'15 12'},g);for(let side of [0,1]){let h=el('g',{transform:side?`translate(${len} 0) rotate(180)`:'translate(0 0)'},g);for(let k=0;k<8;k++)el('rect',{x:9,y:-17+k*4.6,width:16,height:2.7,fill:'#f1f4f2'},h);let tg=el('g',side?{transform:'translate(40 3) rotate(180)'}:{transform:'translate(40 3)'},h);let t=el('text',{x:0,y:0,'text-anchor':'middle',class:'runwaytext','font-size':15,'dominant-baseline':'central'},tg);t.textContent=names[side];for(let k=0;k<2;k++)el('rect',{x:92,y:k?9:-14,width:24,height:5,fill:'#e9efed'},h);}}
+function designators(rs){
+ const layer=$('runwayLabels'),keys=$('runwayKeys');layer.replaceChildren();keys.replaceChildren();
+ const dist=(x,y,[a,b,c,d])=>{const u=c-a,v=d-b,k=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v)));return Math.hypot(x-a-k*u,y-b-k*v);};
+ const used=[];
+ for(const [a,b,c,d,nn] of rs){
+  const key=document.createElement('span');key.textContent='RWY '+nn.join(' / ');keys.appendChild(key);
+  for(const [side,n] of nn.entries()){
+   const x0=side?c:a,y0=side?d:b,len=Math.hypot(c-a,d-b),dx=(side?a-c:c-a)/len,dy=(side?b-d:d-b)/len,candidates=[];
+   for(const advance of [22,48,72,-12,112,-42])for(const offset of [-44,44,-66,66]){
+    const x=x0+advance*dx-offset*dy,y=y0+advance*dy+offset*dx;
+    if(x>=32&&x<=1068&&y>=17&&y<=633&&rs.every(r=>dist(x,y,r)>=35)&&used.every(([i,j])=>Math.abs(x-i)>57||Math.abs(y-j)>32))candidates.push([x,y]);
+   }
+   if(!candidates.length)continue;
+   const [x,y]=candidates[0];used.push([x,y]);
+   el('path',{d:'M'+x0+' '+y0+'L'+x+' '+y,stroke:'#d9e3e3','stroke-width':1.2},layer);
+   el('rect',{x:x-26,y:y-13,width:52,height:26,rx:5,fill:'#101b25',stroke:'#f0f6fc','stroke-width':1.4},layer);
+   el('text',{x,y:y+1,fill:'#fff','font-family':'Arial,sans-serif','font-size':22,'font-weight':800,'text-anchor':'middle','dominant-baseline':'central'},layer).textContent=n;
+  }
+ }
+}
+function terminals(kind,X){
+ const block=(x,y,w,h)=>{const a=X(x), b=X(x+w);rect(a,y,b-a,h,'#41586c',{rx:4,stroke:'#bed5e3','stroke-width':1.5});rect(a+3,y+4,b-a-6,5,'#7594a6',{rx:1.5});};
+ const map={
+  bar:[[342,298,416,54]],piers:[[350,319,405,28],[375,285,48,34],[520,287,52,32],[670,285,48,34]],
+  satellites:[[338,296,181,52],[596,296,160,52]],angled:[[370,292,145,35],[487,320,228,30]],
+  u:[[340,329,420,25],[358,291,60,38],[680,291,60,38]],t:[[410,289,280,26],[519,315,62,51]],
+  cargo:[[320,300,166,55],[594,306,212,48]],compact:[[449,309,202,40]]
+ };
+ for(const [x,y,w,h] of map[kind])block(x,y,w,h);
+ text(X(550),kind==='piers'?337:kind==='u'?346:kind==='t'?307:kind==='satellites'||kind==='cargo'?375:kind==='angled'?367:kind==='compact'?334:333,kind==='cargo'?'CARGO / TERMINAL':'TERMINAL','maptext',{'text-anchor':'middle','font-size':kind==='angled'?12:14,'stroke-width':1.5});
+}
 function draw(s){$('layout').replaceChildren();$('planes').replaceChildren();rect(0,0,1100,650,'url(#grass)');
  const special=isSpecial(s), X=special?specialX:x=>x, xs=[170,370,550,730,930].map(X), l=X(125),r=X(975), upper=s.tw[0],lower=s.tw[1];
+ const first=s.name.split(' ')[0],bay=first==='Bayfield', low=secondaryY[first]||540;
+ const runways=[];const rw=(...args)=>{runways.push(args);runway(...args);};
  const routes=[];const add=d=>routes.push(d);
  // Four continuous taxiway spines, joined by curved perimeter links.
- add(`M${l+16} 180H${r-16}Q${r} 180 ${r} 196V454Q${r} 470 ${r-16} 470H${l+16}Q${l} 470 ${l} 454V196Q${l} 180 ${l+16} 180Z`);
- for(const y of [250,400])add(`M${l} ${y}H${r}`);
- for(const x of xs){add(`M${x} 110V250`);add(`M${x} 400V${s.type==='triple'?510:s.type==='parallel'?540:470}`);}
- if(!special){add('M730 110L680 180');add('M730 110L780 180');}
+ if(bay){add(`M${l} 180H${r}V250H${l}V180`);}
+ else{
+  add(`M${l+16} 180H${r-16}Q${r} 180 ${r} 196V454Q${r} 470 ${r-16} 470H${l+16}Q${l} 470 ${l} 454V196Q${l} 180 ${l+16} 180Z`);
+  for(const y of [250,400])add(`M${l} ${y}H${r}`);
+ }
+ const links={Coastal:[0,2,4],Metro:[0,2,4],Granite:[0,1,3,4],Bayfield:[0,3,4]}[first]||[0,1,2,3,4];
+ const south={Coastal:[0,2,3,4],Metro:[0,2,3,4],Port:[0,1,3,4],Granite:[0,3,4],Twin:[0,1,4]}[first]||[0,1,2,3,4];
+ for(const [i,x] of xs.entries()){
+  if(links.includes(i))add(`M${x} 110V250`);
+  if(!bay&&south.includes(i))add(`M${x} 400V${s.type==='triple'?510:s.type==='parallel'?low:470}`);
+ }
  if(s.type==='triple'){add('M170 510V600');add('M930 510V600');add('M170 555H930');}
- if(special){const dx=diagonalX(s,470);add(`M${dx} 470H${l+16}`);const mid=diagonalX(s,345);add(`M${mid} 345H${l}`);}
+ if(special){const endY=first==='Valley'?530:470,dx=diagonalX(s,endY);
+  if(first==='Valley'){const e=valleyEntry(s);add(`M${dx} 530L${dx+55} 470H${l+16}`);add(`M${e.x} ${e.y}L${e.bx} ${e.by}L${e.bx+11} 250H${l}`);}
+  else{add(`M${dx} 470H${l+16}`);const mid=diagonalX(s,345);add(`M${mid} 345H${l}`);}
+ }
  taxiNetwork(routes);
  // Runways are layered above the connecting pavement; no taxiway markings run through a runway.
- if(special)runway(...diag(s),s.r2);
- runway(70,110,1030,110,s.r1);
- if(s.type==='parallel')runway(70,540,1030,540,s.r2);
- if(s.type==='triple'){runway(70,510,1030,510,s.r2);runway(70,600,1030,600,s.r3);}
+ if(special)rw(...diag(s),s.r2);
+ rw(70,110,1030,110,s.r1);
+ if(s.type==='parallel')rw(70,low,1030,low,s.r2);
+ if(s.type==='triple'){rw(70,510,1030,510,s.r2);rw(70,600,1030,600,s.r3);}
  // Apron and gates stay inside the space bounded by the inner taxiways.
  const ax=X(295),aw=X(805)-ax, tx=X(342),tw=X(758)-tx;
  rect(ax,264,aw,122,'#849294',{rx:6,stroke:'#bac6c7','stroke-width':1.2});
  rect(ax+7,270,aw-14,110,'none',{stroke:'#d1d9d8','stroke-dasharray':'6 4'});
- for(const [i,raw] of [370,430,490,550,610,670,730].entries()){const x=X(raw),w=special?19:30;path(`M${x} 250V297M${x} 353V400`,{stroke:'#f5d46e','stroke-width':1.5,'stroke-dasharray':'5 3'});rect(x-w/2,274,w,22,'none',{stroke:'#e0e8e7','stroke-width':1});rect(x-w/2,354,w,22,'none',{stroke:'#e0e8e7','stroke-width':1});text(x,287,'G'+(i+1),'standtext',{'text-anchor':'middle'});}
- rect(tx,298,tw,55,'#405363',{rx:4,stroke:'#b0c3c9','stroke-width':2});rect(tx+8,306,tw-16,12,'#77919d',{rx:2});text(tx+tw/2,339,'PASSENGER TERMINAL','maptext',{'text-anchor':'middle','font-size':special?13:15,'stroke-width':0});
- for(const raw of [370,490,610,730]){const x=X(raw);rect(x-4,288,8,11,'#b6c3c8');rect(x-4,353,8,10,'#b6c3c8');}
+ for(const [i,raw] of [370,430,490,550,610,670,730].entries()){const x=X(raw),w=special?19:30;path(`M${x} 250V273${bay?'':`M${x} 378V400`}`,{stroke:'#f5d46e','stroke-width':1.5,'stroke-dasharray':'5 3'});rect(x-w/2,274,w,22,'none',{stroke:'#e0e8e7','stroke-width':1});rect(x-w/2,354,w,22,'none',{stroke:'#e0e8e7','stroke-width':1});text(x,287,'G'+(i+1),'standtext',{'text-anchor':'middle'});}
+ terminals(layoutKinds[first],X);
  rect(X(149),284,X(277)-X(149),92,'#758587',{rx:5,stroke:'#b2bfc0','stroke-width':1});path(`M${X(213)} 250V284`,{stroke:'#f5d46e','stroke-width':1.5,'stroke-dasharray':'5 3'});text(X(213),333,'APRON','maptext',{'text-anchor':'middle','font-size':12});
  rect(X(820),287,X(922)-X(820),67,'#50656a',{rx:5,stroke:'#8ca1a4'});text(X(871),322,'CARGO','maptext',{'text-anchor':'middle','font-size':11});
  const tower=special?420:87,ty=special?275:300;rect(tower-16,ty,32,36,'#4c6470',{rx:4});el('circle',{cx:tower,cy:ty+1,r:11,fill:'#8ea8b3',stroke:'#d4e2e5'});text(tower,ty+51,'TWR','maptext',{'text-anchor':'middle','font-size':10});
  const upperNames=s.name.startsWith('Twin')?['W1','W4','W7','W9','W11']:s.name.startsWith('Meridian')?['E1','E2','E3','E4','E6']:[upper+'1',upper+'2',upper+'3',upper+'4',upper+'5'];
  for(const [i,x] of xs.entries()){
-  hold(x,153);taxiLabel(x+24,216,upperNames[i]);
-  if(s.type==='parallel')hold(x,497,180);
+  if(links.includes(i)){hold(x,153);taxiLabel(x+24,216,upperNames[i]);}
+  if(s.type==='parallel'&&south.includes(i))hold(x,low-43,180);
   if(s.type==='triple'){hold(x,480,180);if(i===0||i===4){hold(x,543);hold(x,568,180);}}
-  taxiLabel(x+24,436,s.name.startsWith('Meridian')&&i===4?'J6':s.name.startsWith('Twin')&&i===4?'E9':lower+(i+1));
+  if(!bay&&south.includes(i))taxiLabel(x+24,436,s.name.startsWith('Meridian')&&i===4?'J6':s.name.startsWith('Twin')&&i===4?'E9':lower+(i+1));
  }
- for(const [y,label] of [[180,'OUTER '+upper],[250,s.name.startsWith('Port Azure')?'INNER 7':'INNER '+upper],[400,'INNER '+lower],[470,'OUTER '+lower]])taxiLabel((xs[0]+xs[1])/2,y-19,label);
- if(!special){hold(705,145,35);hold(755,145,-35);taxiLabel(650,154,s.name.startsWith('Port Azure')?'R7':'RET');taxiLabel(803,154,s.name.startsWith('Granite')?'S8':s.name.startsWith('Twin')?'W13':'RET');if(s.name.startsWith('Granite'))taxiLabel(805,214,'M8');}
- if(special){const dx=diagonalX(s,470),mx=diagonalX(s,345);hold(dx+44,470,-90);hold(mx+44,345,-90);taxiLabel((dx+l)/2,449,s.tw[2]+'1');taxiLabel((mx+l)/2,369,s.tw[2]+'2');}
+ for(const [y,label] of [[180,'OUTER '+upper],[250,s.name.startsWith('Port Azure')?'INNER 7':'INNER '+upper],[400,'INNER '+lower],[470,'OUTER '+lower]])if(!bay||y<300)taxiLabel((xs[0]+xs[1])/2,y-19,label);
+ if(special){
+  if(first==='Valley'){const e=valleyEntry(s);hold(e.holdX,e.holdY,-56);taxiLabel(e.bx-7,e.by+24,'N2');const near=diagonalX(s,530);hold(near+28,500,43);taxiLabel(300,458,'N1');}
+  else{const dx=diagonalX(s,470),mx=diagonalX(s,345);hold(dx+44,470,-90);hold(mx+44,345,-90);taxiLabel((dx+l)/2,449,s.tw[2]+'1');taxiLabel((mx+l)/2,369,s.tw[2]+'2');}
+ }
+ designators(runways);
  if(s.type==='triple')taxiLabel(550,548,'TWY '+s.tw[2]);
  text(46,35,'N ↑','maptext',{'font-size':15});text(1054,35,s.type==='triple'?'3 PARALLEL RUNWAYS':s.type==='parallel'?'PARALLEL RUNWAYS':s.type==='cross'?'INTERSECTING RUNWAYS':s.type==='converging'?'CONVERGING RUNWAYS':'SINGLE RUNWAY','maptext',{'font-size':11,'text-anchor':'end'});
 for(let i=0;i<5;i++){const g=el('g',{id:'air'+i},$('planes'));const plane=el('g',{id:'rot'+i,filter:'url(#shadow)'},g);el('path',{d:'M0 -15 Q3 -15 3 -9 L3 -3 L13 5 L13 8 L3 4 L3 10 L7 13 L7 15 L0 13 L-7 15 L-7 13 L-3 10 L-3 4 L-13 8 L-13 5 L-3 -3 L-3 -9 Q-3 -15 0 -15Z',fill:colors[i],stroke:'#15252a','stroke-width':1.1},plane);let badge=el('g',{transform:'translate(15 -15)'},g);el('circle',{r:10,fill:colors[i],stroke:'#13242d','stroke-width':1.6},badge);let n=el('text',{x:0,y:0,class:'airnum'},badge);n.textContent=i+1;}}
@@ -119,5 +177,6 @@ function reset(){cancel();phase='ready';views=0;draw(scenarios[index]);render(0)
 function watch(){if(!['ready','frozen'].includes(phase)||views>=2)return;cancel();phase='watch';views++;render(0);$('clocklabel').textContent='Animation';$('clock').textContent=fmt(duration);ui();const start=performance.now();function tick(now){if(phase!=='watch')return;const elapsed=(now-start)/1000;const t=Math.min(1,elapsed/duration);render(t);$('clock').textContent=fmt(Math.max(0,Math.ceil(duration-elapsed)));if(t<1){raf=requestAnimationFrame(tick);}else{render(1);phase='frozen';$('clocklabel').textContent='Final positions';$('clock').textContent='00:00';ui();}}raf=requestAnimationFrame(tick);}
 function timer(p,seconds,next){cancel();render(1);phase=p;deadline=performance.now()+seconds*1000;$('clocklabel').textContent=p==='prep'?'Preparation':'Speaking';$('clock').textContent=fmt(seconds);ui();clockInterval=setInterval(()=>{let left=Math.max(0,Math.ceil((deadline-performance.now())/1000));$('clock').textContent=fmt(left);if(left===0){clearInterval(clockInterval);next();}},100);}
 function finish(){cancel();render(1);phase='done';$('clocklabel').textContent='Exercise complete';$('clock').textContent='00:00';const s=scenarios[index];$('answer').replaceChildren();let intro=document.createElement('p');intro.textContent=`This animation shows the layout of ${s.name}, with ${s.type==='triple'?'three parallel runways':s.type==='parallel'?'two parallel runways':s.type==='cross'?'two intersecting runways':s.type==='converging'?'two converging runways':'one runway'}, taxiways and an apron.`;$('answer').append(intro);s.air.forEach(a=>{let n=document.createElement('p');n.textContent=a.desc;$('answer').append(n);});let n=document.createElement('p');let b=document.createElement('strong');b.textContent='In my opinion: ';n.append(b,s.decision);$('answer').append(n);ui();}
+const zoom=$('mapZoom');zoom.addEventListener('click',()=>{const map=$('map').parentElement,b=map.classList.toggle('zoom');zoom.textContent=b?'Fit map':'Enlarge map';zoom.setAttribute('aria-pressed',String(b));if(!b)map.scrollLeft=0;});
 scenarios.forEach((s,i)=>{let opt=document.createElement('option');opt.value=i;opt.textContent=`${String(i+1).padStart(2,'0')} — ${s.name}`;$('scenario').append(opt);});$('scenario').addEventListener('change',e=>{index=Number(e.target.value);reset();});$('watch').onclick=watch;$('reset').onclick=reset;$('prepare').onclick=()=>{if(phase==='frozen')timer('prep',30,()=>timer('speak',75,finish));};$('speak').onclick=()=>{if(['frozen','prep'].includes(phase))timer('speak',75,finish);};$('finish').onclick=()=>{if(['prep','speak'].includes(phase))finish();};$('next').onclick=()=>{index=(index+1)%scenarios.length;$('scenario').value=index;reset();};reset();
 </script></body></html>
